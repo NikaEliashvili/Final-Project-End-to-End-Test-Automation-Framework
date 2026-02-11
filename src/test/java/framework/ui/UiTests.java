@@ -244,21 +244,20 @@ public class UiTests extends UiBaseTest {
                 "Not all searched results are related to the keyword: " + keyword);
     }
 
-    @
-    Test(description = "TC8 Add Products in Cart")
+    @Test(description = "TC8 Add Products in Cart")
     @Story("Test Case 8: Add Products in Cart")
     public void tc08_addProductsInCart() {
 
-        // Launch + open home + verify
+        // Launch + open home + verify,
         HomePage home = new HomePage(DriverManager.getDriver());
         home.open();
         Assert.assertTrue(home.isHomeVisible(), "Home page is not visible!");
 
-        // Click Products
+        // Click Products,
         ProductsPage products = home.clickProducts();
         Assert.assertTrue(products.isAllProductsPageOpened(), "ALL PRODUCTS page not opened!");
 
-        // Hover first product and click Add to cart
+        // Hover first product and click Add to cart,
         products.addProductToCartByIndex(0).clickContinueShopping();
 
         // Hover second product and click Add to cart
@@ -267,7 +266,7 @@ public class UiTests extends UiBaseTest {
         // View cart
         Assert.assertTrue(cart.isOpened(), "Cart page not opened!");
 
-        // Verify both products are added
+        // Verify both products are added,
         Assert.assertEquals(cart.getCartItemCount(), 2, "Cart does not contain 2 products!");
 
         // Verify prices, quantity and total price visible
@@ -326,7 +325,7 @@ public class UiTests extends UiBaseTest {
         int items = cart.getCartItemCount();
         Assert.assertTrue(items > 0, "Cart is empty before removal!");
 
-        // Click X for a product
+        // Click X for a product,
         cart.removeFirstItem();
 
         Assert.assertTrue(cart.waitUntilItemCountDecreases(items),
